@@ -73,7 +73,7 @@ export const especialidades = [
 
 export const equipe = [
   {
-    titulo: "Dra.",
+    titulo: "",
     nome: "Érica Vial",
     rotulo: "DIREÇÃO CLÍNICA",
     funcao: "Psicopedagoga e psicanalista · Mestrado",
