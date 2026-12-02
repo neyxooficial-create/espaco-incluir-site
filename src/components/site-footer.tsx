@@ -11,18 +11,18 @@ export function SiteFooter() {
             <LogoMark className="size-16 shrink-0 rounded-2xl outline-line/40 lg:size-20" />
             <div className="pt-1">
               <p className="font-display text-xl tracking-display">{clinic.name}</p>
-              <p className="mt-1 text-sm font-medium tracking-[0.06em] text-line uppercase">
+              <p className="mt-1 text-sm font-medium tracking-[0.06em] text-on-ink-soft uppercase">
                 {clinic.initials} · {clinic.cityLine}
               </p>
-              <p className="mt-4 max-w-sm text-base leading-normal text-line">
-                Clínica multidisciplinar de neurodesenvolvimento e aprendizagem,
-                com comunicação inclusiva em Libras e Braille.
+              <p className="mt-4 max-w-sm text-base leading-normal text-on-ink-soft">
+                Clínica multidisciplinar dedicada ao neurodesenvolvimento e à
+                aprendizagem, com atendimento também em Libras e Braille.
               </p>
             </div>
           </div>
         </div>
         <div>
-          <p className="text-sm font-semibold tracking-[0.08em] text-line uppercase">Visite</p>
+          <p className="text-sm font-semibold tracking-[0.08em] text-on-ink-soft uppercase">Visite</p>
           <a
             href={mapsHref()}
             target="_blank"
@@ -37,7 +37,7 @@ export function SiteFooter() {
           </a>
         </div>
         <div>
-          <p className="text-sm font-semibold tracking-[0.08em] text-line uppercase">
+          <p className="text-sm font-semibold tracking-[0.08em] text-on-ink-soft uppercase">
             Atendimento
           </p>
           <p className="mt-3 text-base leading-normal text-surface/90">
@@ -49,14 +49,14 @@ export function SiteFooter() {
             href={whatsappHref()}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex min-h-11 items-center text-base font-medium text-surface underline decoration-line underline-offset-4 hover:decoration-surface"
+            className="mt-4 inline-flex min-h-11 items-center text-base font-medium text-surface underline decoration-on-ink-soft underline-offset-4 hover:decoration-surface"
           >
             Falar no WhatsApp
           </a>
         </div>
       </div>
       <div className="border-t border-surface/10">
-        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-5 text-sm text-line lg:px-8">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-5 text-sm text-on-ink-soft lg:px-8">
           <nav className="flex flex-wrap gap-x-5 gap-y-2" aria-label="Informações">
             <a href={withBase("/privacidade")} className="inline-flex min-h-11 items-center underline underline-offset-4">
               Política de Privacidade
@@ -65,7 +65,7 @@ export function SiteFooter() {
               Acessibilidade
             </a>
           </nav>
-          <p>As informações deste site são educativas e não substituem avaliação profissional.</p>
+          <p>As informações deste site são educativas e não substituem uma avaliação profissional.</p>
           <p>© 2026 {clinic.name}. Todos os direitos reservados.</p>
         </div>
       </div>

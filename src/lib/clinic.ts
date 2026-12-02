@@ -36,36 +36,37 @@ export const especialidades = [
   {
     nome: "Psicopedagogia",
     texto:
-      "Avaliação e acompanhamento das dificuldades de aprendizagem, com plano terapêutico individual.",
+      "Avaliamos o que está travando a aprendizagem e acompanhamos de perto, com um plano terapêutico feito para cada pessoa.",
     ativo: true,
   },
   {
     nome: "Psicologia",
     texto:
-      "Cuidado emocional para crianças, adolescentes e famílias, em um espaço de escuta segura.",
+      "Um espaço seguro para crianças, adolescentes e famílias falarem do que sentem e serem ouvidos com cuidado.",
     ativo: true,
   },
   {
     nome: "Fonoaudiologia",
     texto:
-      "Linguagem, fala, comunicação e funções orais, com atenção ao ritmo de cada desenvolvimento.",
+      "Cuidamos da linguagem, da fala, da comunicação e das funções orais, respeitando o ritmo de cada um.",
     ativo: true,
   },
   {
     nome: "Psicanálise",
-    texto: "Escuta clínica para compreender sintomas, vínculos e a história de quem chega.",
+    texto:
+      "Uma escuta atenta para entender os sintomas, as relações e a história de quem chega até nós.",
     ativo: true,
   },
   {
     nome: "Terapia ABA",
     texto:
-      "Intervenção em análise do comportamento aplicada, com metas claras e respeito à criança.",
+      "Intervenção baseada na Análise do Comportamento Aplicada, com objetivos claros e muito respeito pela criança.",
     ativo: true,
   },
   {
     nome: "TCC",
     texto:
-      "Terapia cognitivo-comportamental para regular emoções, pensamentos e condutas no cotidiano.",
+      "Terapia cognitivo-comportamental para lidar melhor com emoções, pensamentos e atitudes do dia a dia.",
     ativo: true,
   },
 ] as const;
@@ -77,7 +78,7 @@ export const equipe = [
     rotulo: "DIREÇÃO CLÍNICA",
     funcao: "Psicopedagoga e psicanalista · Mestrado",
     texto:
-      "Referência da casa. Atendimento em psicopedagogia e psicanálise, com formação em mestrado e escuta atenta ao desenvolvimento de cada pessoa.",
+      "Referência da casa, atende em psicopedagogia e psicanálise. Tem mestrado e uma escuta atenta ao desenvolvimento de cada pessoa.",
     foto: "/images/team/erica-vial.jpg",
     ativo: true,
   },
@@ -87,7 +88,7 @@ export const equipe = [
     rotulo: "",
     funcao: "Psicóloga",
     texto:
-      "Cuidado psicológico para crianças, adolescentes e famílias — um espaço de escuta segura, com respeito ao tempo de cada um.",
+      "Atende crianças, adolescentes e famílias com uma escuta segura, respeitando o tempo de cada um.",
     foto: "/images/team/maria-das-gracas.jpg",
     ativo: true,
   },
@@ -97,7 +98,7 @@ export const equipe = [
     rotulo: "",
     funcao: "Fonoaudióloga",
     texto:
-      "Linguagem, fala e comunicação. Acompanhamento fonoaudiológico no ritmo de cada desenvolvimento.",
+      "Cuida da linguagem, da fala e da comunicação, acompanhando cada paciente no seu próprio ritmo.",
     foto: "/images/team/rebeca-romilly.jpg",
     ativo: true,
   },
@@ -107,49 +108,49 @@ export const audiences = [
   {
     id: "tea",
     title: "Autismo · TEA",
-    text: "Acompanhamento especializado, no tempo e na linguagem de cada pessoa.",
+    text: "Acompanhamento especializado que respeita o tempo e o jeito de se comunicar de cada pessoa.",
   },
   {
     id: "tdah",
     title: "TDAH",
-    text: "Suporte clínico para atenção, organização e regulação no dia a dia.",
+    text: "Apoio para a atenção, a organização e a autorregulação no dia a dia.",
   },
   {
     id: "aprendizagem",
     title: "Aprendizagem",
-    text: "Cuidado para transtornos e dificuldades que atravessam a vida escolar.",
+    text: "Ajuda com os transtornos e as dificuldades que aparecem na vida escolar.",
   },
   {
     id: "neuro",
     title: "Neurodesenvolvimento",
-    text: "Olhar integrado sobre o desenvolvimento infantil e adolescente.",
+    text: "Um olhar completo sobre o desenvolvimento, da infância à adolescência.",
   },
 ] as const;
 
 export const faqs = [
   {
     q: "Quais especialidades vocês atendem?",
-    a: "Psicopedagogia, psicologia, fonoaudiologia, psicanálise, terapia ABA e TCC.",
+    a: "Psicopedagogia, psicologia, fonoaudiologia, psicanálise, terapia ABA e TCC (terapia cognitivo-comportamental).",
   },
   {
-    q: "Atendem convênio?",
-    a: "Sim: Unimed, Cassi e atendimento particular.",
+    q: "Vocês aceitam convênio?",
+    a: "Sim. Atendemos Unimed e Cassi, além de consultas particulares.",
   },
   {
     q: "Qual o horário de atendimento?",
-    a: "Segunda a sexta, das 13h às 18h.",
+    a: "De segunda a sexta, das 13h às 18h.",
   },
   {
     q: "Onde fica a clínica?",
-    a: "Avenida Doutor Renato Barbuto, 109, Residencial Nilton Freire Sampaio, Aimorés, MG.",
+    a: "Na Avenida Doutor Renato Barbuto, 109, no Residencial Nilton Freire Sampaio, em Aimorés (MG).",
   },
   {
-    q: "Como agendar?",
-    a: "Pelo WhatsApp ou pelo formulário desta página.",
+    q: "Como faço para agendar?",
+    a: "É só mandar uma mensagem no WhatsApp ou preencher o formulário aqui do site.",
   },
   {
-    q: "Há atendimento em Libras e Braille?",
-    a: "Sim, com comunicação inclusiva em Libras e Braille.",
+    q: "Vocês atendem em Libras e Braille?",
+    a: "Sim. Nos comunicamos em Libras e em Braille, para que todo mundo possa ser atendido.",
   },
 ] as const;
 
@@ -186,7 +187,7 @@ export function whatsappHref(message: string = clinic.whatsapp.message) {
 }
 
 export function specialtyWhatsappHref(nome: string) {
-  return whatsappHref(`Olá! Tenho interesse em ${nome} no Espaço Incluir.`);
+  return whatsappHref(`Olá! Gostaria de agendar um atendimento de ${nome} no Espaço Incluir.`);
 }
 
 export function scheduleMessage(fields: {
@@ -196,11 +197,11 @@ export function scheduleMessage(fields: {
   convenio: string;
   periodo: string;
 }) {
-  const lines = ["Olá! Gostaria de agendar no Espaço Incluir."];
+  const lines = ["Olá! Gostaria de agendar um atendimento no Espaço Incluir."];
   if (fields.nome.trim()) lines.push(`Responsável: ${fields.nome.trim()}`);
   if (fields.idade.trim()) lines.push(`Idade: ${fields.idade.trim()}`);
   if (fields.especialidade.trim()) lines.push(`Especialidade: ${fields.especialidade.trim()}`);
   if (fields.convenio.trim()) lines.push(`Atendimento: ${fields.convenio.trim()}`);
-  if (fields.periodo.trim()) lines.push(`Melhor período: ${fields.periodo.trim()}`);
+  if (fields.periodo.trim()) lines.push(`Melhor dia ou período: ${fields.periodo.trim()}`);
   return lines.join("\n");
 }

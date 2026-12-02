@@ -46,6 +46,8 @@
   --color-ink-soft: #3d5a6e;
   --color-muted: #5e7a8c;
   --color-line: #c5d7e3;
+  /* Texto secundário sobre fundo escuro (rodapé, cartão de endereço). */
+  --color-on-ink-soft: #c5d7e3;
   --color-accent: #1b5368;
   --color-accent-hover: #164556;
   --color-accent-fg: #f7fbfd;
@@ -154,6 +156,7 @@
     --color-ink-soft: #1a1a1a;
     --color-muted: #1a1a1a;
     --color-line: #000000;
+    --color-on-ink-soft: #ffffff;
     --color-accent: #002b3d;
     --color-accent-hover: #001820;
     --color-accent-fg: #ffffff;

@@ -100,6 +100,7 @@ export function SiteHeader() {
       </div>
       <div
         id="menu-mobile"
+        inert={!open}
         className={cn(
           "grid overflow-hidden border-t border-line/70 bg-bg xl:hidden",
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",

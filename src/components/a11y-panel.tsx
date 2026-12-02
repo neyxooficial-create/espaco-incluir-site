@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const KEY = "ei-a11y";
 
@@ -32,7 +32,9 @@ function applyPrefs(prefs: Prefs) {
 export function A11yPanel() {
   const [open, setOpen] = useState(false);
   const [prefs, setPrefs] = useState<Prefs>(DEFAULTS);
-  const [speaking, setSpeaking] = useState(false);
+  const [speech, setSpeech] = useState<"idle" | "speaking" | "paused">("idle");
+  // Identifica a leitura atual, para que o fim de uma leitura cancelada não mexa na nova.
+  const speechRun = useRef(0);
 
   useEffect(() => {
     const stored = readPrefs();
@@ -40,25 +42,72 @@ export function A11yPanel() {
     applyPrefs(stored);
     const toggle = () => setOpen((value) => !value);
     window.addEventListener("ei-a11y-open", toggle);
-    return () => window.removeEventListener("ei-a11y-open", toggle);
+    return () => {
+      window.removeEventListener("ei-a11y-open", toggle);
+      window.speechSynthesis?.cancel();
+    };
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   function update(next: Prefs) {
     setPrefs(next);
     applyPrefs(next);
-    localStorage.setItem(KEY, JSON.stringify(next));
+    try {
+      localStorage.setItem(KEY, JSON.stringify(next));
+    } catch {
+      // Navegação privada ou armazenamento cheio: a preferência vale só nesta visita.
+    }
   }
 
   function speak() {
+    const synth = window.speechSynthesis;
     const main = document.getElementById("conteudo") ?? document.body;
     const text = main.innerText.replace(/\s+/g, " ").trim();
-    if (!text || !window.speechSynthesis) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "pt-BR";
-    utterance.onend = () => setSpeaking(false);
-    setSpeaking(true);
-    window.speechSynthesis.speak(utterance);
+    if (!text || !synth) return;
+    synth.cancel();
+    const run = ++speechRun.current;
+    const finish = () => {
+      if (speechRun.current === run) setSpeech("idle");
+    };
+    // O Chrome interrompe falas longas depois de alguns segundos; por isso a página
+    // é lida em trechos curtos, um depois do outro.
+    const chunks = text.match(/[^.!?]+[.!?]*\s*/g) ?? [text];
+    chunks.forEach((chunk, index) => {
+      const utterance = new SpeechSynthesisUtterance(chunk.trim());
+      utterance.lang = "pt-BR";
+      if (index === chunks.length - 1) {
+        utterance.onend = finish;
+        utterance.onerror = finish;
+      }
+      synth.speak(utterance);
+    });
+    setSpeech("speaking");
+  }
+
+  function togglePause() {
+    const synth = window.speechSynthesis;
+    if (!synth || speech === "idle") return;
+    if (speech === "paused") {
+      synth.resume();
+      setSpeech("speaking");
+    } else {
+      synth.pause();
+      setSpeech("paused");
+    }
+  }
+
+  function stop() {
+    speechRun.current += 1;
+    window.speechSynthesis?.cancel();
+    setSpeech("idle");
   }
 
   return (
@@ -76,6 +125,8 @@ export function A11yPanel() {
       {open ? (
         <div
           id="painel-acessibilidade"
+          role="region"
+          aria-label="Opções de acessibilidade"
           className="absolute bottom-14 left-0 w-64 rounded-[20px] border border-line bg-surface p-4 text-ink shadow-lift"
         >
           <p className="text-sm font-semibold">Acessibilidade</p>
@@ -117,22 +168,17 @@ export function A11yPanel() {
             </button>
             <button
               type="button"
-              className="min-h-11 rounded-md border border-line text-sm"
-              onClick={() => {
-                if (!window.speechSynthesis) return;
-                if (window.speechSynthesis.paused) window.speechSynthesis.resume();
-                else window.speechSynthesis.pause();
-              }}
+              className="min-h-11 rounded-md border border-line text-sm disabled:opacity-50"
+              disabled={speech === "idle"}
+              onClick={togglePause}
             >
-              {speaking ? "Pausar" : "Pausar"}
+              {speech === "paused" ? "Continuar" : "Pausar"}
             </button>
             <button
               type="button"
-              className="min-h-11 rounded-md border border-line text-sm"
-              onClick={() => {
-                window.speechSynthesis?.cancel();
-                setSpeaking(false);
-              }}
+              className="min-h-11 rounded-md border border-line text-sm disabled:opacity-50"
+              disabled={speech === "idle"}
+              onClick={stop}
             >
               Parar
             </button>

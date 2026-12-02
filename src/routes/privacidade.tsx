@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { MobileActions } from "@/components/mobile-actions";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { clinic } from "@/lib/clinic";
@@ -11,6 +12,11 @@ export const Route = createFileRoute("/privacidade")({
         name: "description",
         content:
           "Como o Espaço Incluir trata dados no site, em conformidade com a LGPD.",
+      },
+      { property: "og:title", content: "Política de Privacidade | Espaço Incluir" },
+      {
+        property: "og:description",
+        content: "Como o Espaço Incluir trata dados no site, em conformidade com a LGPD.",
       },
     ],
     links: [{ rel: "canonical", href: "https://oespacoincluir.com.br/privacidade" }],
@@ -30,22 +36,33 @@ function PrivacyPage() {
       <SiteHeader />
       <main id="conteudo" className="mx-auto max-w-[65ch] px-5 py-14 lg:py-24">
         <h1 className="font-display text-4xl tracking-display">Política de Privacidade</h1>
-        <p className="mt-6 text-base leading-normal text-ink-soft">
-          O Espaço Incluir respeita a sua privacidade, conforme a Lei Geral de
-          Proteção de Dados (Lei 13.709/2018). Este site não possui cadastro nem
-          armazena dados pessoais. O formulário de agendamento apenas monta, no
-          seu próprio navegador, uma mensagem que é aberta no WhatsApp; o envio
-          só acontece se você confirmar no aplicativo, e a conversa segue as
-          políticas do WhatsApp. Pedimos que não informe diagnósticos ou dados de
-          saúde no formulário. O mapa é fornecido pelo Google Maps e o tradutor
-          de Libras pelo VLibras (Governo Federal), serviços de terceiros com
-          políticas próprias. Este site não usa cookies de publicidade. Dúvidas
-          sobre seus dados podem ser tratadas pelo WhatsApp {clinic.whatsapp.display}{" "}
-          ou presencialmente na {clinic.address.street}, {clinic.address.neighborhood},{" "}
-          {clinic.address.city}, {clinic.address.state}.
-        </p>
+        <div className="mt-6 space-y-4 text-base leading-normal text-ink-soft">
+          <p>
+            O Espaço Incluir respeita a sua privacidade e segue a Lei Geral de
+            Proteção de Dados (Lei 13.709/2018).
+          </p>
+          <p>
+            Este site não tem cadastro e não guarda dados pessoais. O formulário de
+            agendamento só monta uma mensagem, no seu próprio navegador, e abre essa
+            mensagem no WhatsApp. Ela só é enviada se você confirmar no aplicativo, e
+            a conversa passa a seguir as regras do WhatsApp. Pedimos que você não
+            coloque diagnósticos nem dados de saúde no formulário.
+          </p>
+          <p>
+            O mapa vem do Google Maps e o tradutor de Libras vem do VLibras, do
+            Governo Federal. São serviços de terceiros, com políticas próprias. Este
+            site não usa cookies de publicidade.
+          </p>
+          <p>
+            Se tiver qualquer dúvida sobre os seus dados, fale com a gente pelo
+            WhatsApp {clinic.whatsapp.display} ou venha até a clínica, na{" "}
+            {clinic.address.street}, {clinic.address.neighborhood},{" "}
+            {clinic.address.city}, {clinic.address.state}.
+          </p>
+        </div>
       </main>
       <SiteFooter />
+      <MobileActions always />
     </div>
   );
 }
