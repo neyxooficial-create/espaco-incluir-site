@@ -125,7 +125,7 @@ export function ScheduleForm() {
         </span>
       </label>
       {error ? (
-        <p id="agendar-erro" role="alert" className="text-sm font-medium text-accent">
+        <p id="agendar-erro" role="alert" className="text-sm font-medium text-danger">
           {error}
         </p>
       ) : null}

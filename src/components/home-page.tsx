@@ -150,7 +150,12 @@ function Hero() {
               WhatsApp
             </a>
           </Button>
-          <Button asChild variant="ghost" size="lg" className="w-full sm:w-auto">
+          <Button
+            asChild
+            variant="ghost"
+            size="lg"
+            className="h-11 self-center px-3 underline-offset-4 max-sm:underline sm:h-12 sm:self-auto sm:px-6"
+          >
             <a href={mapsHref()} target="_blank" rel="noopener noreferrer">
               <MapPin className="size-4" />
               Como chegar
@@ -194,7 +199,7 @@ function HeroPhoto({ className }: { className?: string }) {
               className="aspect-[16/10] w-full rounded-lg object-cover lg:aspect-hero"
             />
           </picture>
-          <figcaption className="absolute bottom-2 left-2 max-w-[11rem] rounded-md bg-ink/88 px-2.5 py-1.5 text-[0.6875rem] leading-snug text-surface">
+          <figcaption className="absolute bottom-3 left-3 rounded-lg bg-ink/88 px-3 py-2 text-[0.8125rem] leading-snug text-surface lg:text-sm">
             <span className="block font-medium">Aimorés, Minas Gerais</span>
             <span className="text-on-ink-soft">
               {clinic.hours.days} · {clinic.hours.time}
@@ -272,16 +277,15 @@ function Care() {
           title="Cuidado especializado e acolhimento de verdade."
           text="Recebemos crianças, adolescentes e famílias que procuram um lugar seguro para crescer."
         />
-        <ul className="mt-8 grid grid-cols-2 gap-3 lg:mt-12 lg:grid-cols-4 lg:gap-4">
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-4">
           {audiences.map((item) => (
             <li
               key={item.id}
-              className="min-w-0 overflow-visible rounded-[20px] border border-line bg-surface/80 px-2.5 py-4 lg:px-5 lg:py-6"
+              className="min-w-0 rounded-[20px] border border-line bg-surface/80 px-5 py-5 lg:py-6"
             >
               <span className="rule-accent" />
               <p
-                lang="pt-BR"
-                className="mt-3 font-display text-[clamp(0.875rem,4vw,1.0625rem)] leading-tight tracking-normal hyphens-auto text-ink [overflow-wrap:anywhere] lg:text-xl lg:tracking-display lg:[overflow-wrap:normal]"
+                className="mt-3 font-display text-lg leading-tight tracking-display text-ink lg:text-xl"
               >
                 {item.title}
               </p>
@@ -361,53 +365,62 @@ function PhotoCard({
 
 function Team() {
   const people = activeTeam();
+  // Quem tem rótulo (ex.: direção clínica) ganha um cartão de destaque.
+  const lead = people.find((person) => person.rotulo);
+  const others = people.filter((person) => person !== lead);
   return (
-    <section id="equipe" className="scroll-mt-24 border-t border-line/60 bg-surface">
+    <section id="equipe" className="scroll-mt-24 border-t border-line/60 bg-sand">
       <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-24">
         <SectionIntro
           kicker="Equipe"
           title="Conheça quem cuida de você."
           text="Psicopedagogia, psicologia e fonoaudiologia: três formações diferentes e o mesmo cuidado com cada pessoa."
         />
-        <ul className="mt-8 divide-y divide-line lg:mt-12">
-          {people.map((person) => (
-            <li key={person.nome}>
-              <Person person={person} />
-            </li>
-          ))}
-        </ul>
+        {lead ? (
+          <div className="mt-8 rounded-[20px] border border-line bg-surface p-5 shadow-lift sm:p-8 lg:mt-12 lg:p-10">
+            <Person person={lead} featured />
+          </div>
+        ) : null}
+        {others.length ? (
+          <ul
+            className={cn(
+              "grid gap-x-10 divide-y divide-line md:grid-cols-2 md:divide-y-0",
+              lead ? "mt-4 lg:mt-6" : "mt-8 lg:mt-12",
+            )}
+          >
+            {others.map((person) => (
+              <li key={person.nome} className="py-6 md:py-8">
+                <Person person={person} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </section>
   );
 }
 
-function Person({ person }: { person: EquipeItem }) {
+function Person({ person, featured = false }: { person: EquipeItem; featured?: boolean }) {
   const name = displayName(person);
-  const featured = Boolean(person.rotulo);
   const webp = withBase(person.foto.replace(/\.jpg$/, "-300.webp"));
   return (
-    <article
-      className={cn(
-        "grid grid-cols-[auto_1fr] items-start gap-4 sm:gap-6",
-        featured ? "py-6 lg:py-10" : "py-6 lg:py-8",
-      )}
-    >
+    <article className="grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-4 sm:grid-rows-[auto_1fr] sm:gap-x-6 sm:gap-y-3 lg:gap-x-8">
       <img
         src={withBase(person.foto)}
         srcSet={`${webp} 300w`}
-        sizes={featured ? "(min-width: 1024px) 176px, 112px" : "(min-width: 1024px) 128px, 96px"}
+        sizes={featured ? "(min-width: 1024px) 208px, 128px" : "(min-width: 1024px) 128px, 96px"}
         alt={name}
         width={300}
         height={400}
         loading="lazy"
         decoding="async"
         className={cn(
-          "aspect-portrait shrink-0 rounded-2xl object-cover object-top shadow-card",
-          featured ? "w-28 sm:w-36 lg:w-44" : "w-24 sm:w-28 lg:w-32",
+          "aspect-portrait shrink-0 rounded-2xl object-cover object-top shadow-card sm:row-span-2",
+          featured ? "w-28 sm:w-40 lg:w-52" : "w-24 sm:w-28 lg:w-32",
         )}
       />
-      <div className="min-w-0">
-        {person.rotulo ? (
+      <div className="min-w-0 self-center sm:self-start">
+        {featured && person.rotulo ? (
           <p className="text-sm font-semibold tracking-[0.08em] text-accent uppercase">
             {person.rotulo}
           </p>
@@ -421,7 +434,16 @@ function Person({ person }: { person: EquipeItem }) {
           {name}
         </h3>
         <p className="mt-1 text-[0.9375rem] font-medium text-ink-soft">{person.funcao}</p>
-        <p className="mt-3 max-w-[65ch] text-[0.9375rem] leading-normal text-pretty text-ink-soft">
+      </div>
+      {/* No celular o texto desce para baixo da foto e usa a largura toda. */}
+      <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
+        {featured ? <span className="mb-4 rule-accent" /> : null}
+        <p
+          className={cn(
+            "max-w-[65ch] leading-normal text-pretty text-ink-soft",
+            featured ? "text-base" : "text-[0.9375rem]",
+          )}
+        >
           {person.texto}
         </p>
       </div>
@@ -499,7 +521,7 @@ function Schedule() {
 
 function Faq() {
   return (
-    <section id="duvidas" className="scroll-mt-24 border-t border-line/60 bg-surface">
+    <section id="duvidas" className="scroll-mt-24 border-t border-line/60 bg-sand">
       <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-24">
         <SectionIntro
           kicker="Dúvidas"
