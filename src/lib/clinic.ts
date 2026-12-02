@@ -10,9 +10,9 @@ export const clinic = {
   initials: "EI",
   cityLine: "Aimorés · Minas Gerais",
   whatsapp: {
-    e164: "553399308345",
-    display: "(33) 9930-8345",
-    telephone: "+55-33-9930-8345",
+    e164: "5533999308345",
+    display: "(33) 99930-8345",
+    telephone: "+55-33-99930-8345",
     message: "Olá! Gostaria de agendar uma avaliação no Espaço Incluir.",
   },
   address: {
