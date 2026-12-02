@@ -369,7 +369,7 @@ function Team() {
   const lead = people.find((person) => person.rotulo);
   const others = people.filter((person) => person !== lead);
   return (
-    <section id="equipe" className="scroll-mt-24 border-t border-line/60 bg-sand">
+    <section id="equipe" className="scroll-mt-24 border-t border-line/60 bg-tint">
       <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-24">
         <SectionIntro
           kicker="Equipe"
@@ -521,7 +521,7 @@ function Schedule() {
 
 function Faq() {
   return (
-    <section id="duvidas" className="scroll-mt-24 border-t border-line/60 bg-sand">
+    <section id="duvidas" className="scroll-mt-24 border-t border-line/60 bg-tint">
       <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-24">
         <SectionIntro
           kicker="Dúvidas"
