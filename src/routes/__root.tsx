@@ -1,11 +1,12 @@
 import { A11yPanel } from "@/components/a11y-panel";
+import { NotFoundPage } from "@/components/not-found-page";
 import { VLibras } from "@/components/vlibras";
 import { withBase } from "@/lib/utils";
 import appCss from "../styles.css?url";
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 
 const DESCRIPTION =
-  "Clínica multidisciplinar em Aimorés-MG: psicopedagogia, psicologia, fonoaudiologia e psicanálise, com atenção a TEA, TDAH e aprendizagem. Libras e Braille. Unimed, Cassi e particulares. Segunda a sexta, 13h às 18h.";
+  "Clínica multidisciplinar em Aimorés-MG com psicopedagogia, psicologia, fonoaudiologia e psicanálise para TEA, TDAH e aprendizagem. Atendimento em Libras e Braille. Unimed, Cassi e particular. De segunda a sexta, das 13h às 18h.";
 
 const CRITICAL_CSS = `
 @font-face{font-family:Manrope;font-style:normal;font-weight:400 700;font-display:swap;src:url("${withBase("/fonts/manrope-latin.woff2")}") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -53,6 +54,7 @@ export const Route = createRootRoute({
       { rel: "apple-touch-icon", href: withBase("/images/logo-mark.png") },
     ],
   }),
+  notFoundComponent: NotFoundPage,
   component: () => (
     <html lang="pt-BR" className="antialiased" suppressHydrationWarning>
       <head>

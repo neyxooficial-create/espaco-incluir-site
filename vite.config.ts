@@ -24,7 +24,12 @@ export default defineConfig({
     tanstackStart({
       router: { basepath: base },
       prerender: { enabled: true, crawlLinks: true, failOnError: true },
-      pages: [{ path: "/" }, { path: "/privacidade" }, { path: "/acessibilidade" }],
+      pages: [
+        { path: "/" },
+        { path: "/privacidade" },
+        { path: "/acessibilidade" },
+        { path: "/404" },
+      ],
     }),
     viteReact(),
   ],

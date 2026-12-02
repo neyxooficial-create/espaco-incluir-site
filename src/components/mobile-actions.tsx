@@ -4,10 +4,15 @@ import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { mapsHref, whatsappHref } from "@/lib/clinic";
 import { scrollToHash, withBase } from "@/lib/utils";
 
-export function MobileActions() {
-  const [visible, setVisible] = useState(false);
+/**
+ * Barra de ações do celular. Na página inicial aparece depois do título principal;
+ * nas páginas internas (`always`) fica sempre visível.
+ */
+export function MobileActions({ always = false }: { always?: boolean }) {
+  const [visible, setVisible] = useState(always);
 
   useEffect(() => {
+    if (always) return;
     const hero = document.querySelector("h1");
     if (!hero) return;
     const onScroll = () => {
@@ -17,7 +22,7 @@ export function MobileActions() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [always]);
 
   if (!visible) return null;
 

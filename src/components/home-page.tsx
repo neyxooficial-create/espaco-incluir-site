@@ -123,7 +123,7 @@ function Hero() {
       <div className="pointer-events-none absolute inset-0 bg-hero-wash" />
       <div className="relative mx-auto grid max-w-6xl items-start gap-4 px-5 pt-8 pb-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-x-16 lg:gap-y-4 lg:px-8 lg:pt-16 lg:pb-24">
         <p className="text-sm font-semibold tracking-[0.08em] text-accent uppercase lg:col-start-1">
-          Clínica multidisciplinar
+          Boas-vindas ao Espaço Incluir
         </p>
         <h1 className="max-w-[18ch] font-display text-[2.125rem] leading-[1.15] tracking-display text-balance text-ink lg:col-start-1 lg:text-5xl">
           Um lugar para ser acolhido e crescer no seu tempo.
@@ -133,9 +133,10 @@ function Hero() {
           Clínica multidisciplinar em Aimorés-MG
         </p>
         <p className="max-w-[65ch] text-base leading-normal text-pretty text-ink-soft lg:col-start-1">
-          Psicopedagogia, psicologia, fonoaudiologia e psicanálise, TEA, TDAH,
-          transtornos de aprendizagem e neurodesenvolvimento — com comunicação
-          inclusiva em Libras e Braille.
+          Reunimos psicopedagogia, psicologia, fonoaudiologia e psicanálise para
+          cuidar de quem convive com TEA, TDAH, transtornos de aprendizagem e
+          outras questões do neurodesenvolvimento. E atendemos também em Libras e
+          Braille.
         </p>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center lg:col-start-1">
           <Button asChild size="lg" className="w-full sm:w-auto">
@@ -149,7 +150,12 @@ function Hero() {
               WhatsApp
             </a>
           </Button>
-          <Button asChild variant="ghost" size="lg" className="w-full sm:w-auto">
+          <Button
+            asChild
+            variant="ghost"
+            size="lg"
+            className="h-11 self-center px-3 underline-offset-4 max-sm:underline sm:h-12 sm:self-auto sm:px-6"
+          >
             <a href={mapsHref()} target="_blank" rel="noopener noreferrer">
               <MapPin className="size-4" />
               Como chegar
@@ -193,9 +199,9 @@ function HeroPhoto({ className }: { className?: string }) {
               className="aspect-[16/10] w-full rounded-lg object-cover lg:aspect-hero"
             />
           </picture>
-          <figcaption className="absolute bottom-2 left-2 max-w-[11rem] rounded-md bg-ink/88 px-2.5 py-1.5 text-[0.6875rem] leading-snug text-surface">
+          <figcaption className="absolute bottom-3 left-3 rounded-lg bg-ink/88 px-3 py-2 text-[0.8125rem] leading-snug text-surface lg:text-sm">
             <span className="block font-medium">Aimorés, Minas Gerais</span>
-            <span className="text-line">
+            <span className="text-on-ink-soft">
               {clinic.hours.days} · {clinic.hours.time}
             </span>
           </figcaption>
@@ -216,7 +222,7 @@ function Specialties() {
         <SectionIntro
           kicker="Especialidades"
           title="Uma equipe, vários olhares."
-          text="Atendimento integrado para o desenvolvimento, a comunicação e a vida emocional — no mesmo espaço."
+          text="Desenvolvimento, comunicação e emoções cuidados de forma integrada, tudo no mesmo lugar."
         />
         <ul className="mt-8 grid gap-3 lg:mt-12 lg:grid-cols-3 lg:gap-4">
           {items.map((item, index) => {
@@ -247,6 +253,7 @@ function Specialties() {
                     href={specialtyWhatsappHref(item.nome)}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={`Agendar ${item.nome} pelo WhatsApp`}
                     className="inline-flex min-h-11 items-center text-sm font-medium text-accent underline-offset-4 hover:underline"
                   >
                     Agendar
@@ -266,20 +273,19 @@ function Care() {
     <section id="cuidado" className="scroll-mt-24">
       <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-24">
         <SectionIntro
-          kicker="A quem se destina"
-          title="Acompanhamento especializado, com acolhimento de verdade."
-          text="Cuidamos de crianças, adolescentes e famílias que buscam um espaço seguro para crescer."
+          kicker="Para quem é"
+          title="Cuidado especializado e acolhimento de verdade."
+          text="Recebemos crianças, adolescentes e famílias que procuram um lugar seguro para crescer."
         />
-        <ul className="mt-8 grid grid-cols-2 gap-3 lg:mt-12 lg:grid-cols-4 lg:gap-4">
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-4">
           {audiences.map((item) => (
             <li
               key={item.id}
-              className="min-w-0 overflow-visible rounded-[20px] border border-line bg-surface/80 px-2.5 py-4 lg:px-5 lg:py-6"
+              className="min-w-0 rounded-[20px] border border-line bg-surface/80 px-5 py-5 lg:py-6"
             >
               <span className="rule-accent" />
               <p
-                lang="pt-BR"
-                className="mt-3 font-display text-[clamp(14px,4vw,17px)] leading-tight tracking-normal hyphens-auto text-ink [overflow-wrap:anywhere] lg:text-xl lg:tracking-display lg:[overflow-wrap:normal]"
+                className="mt-3 font-display text-lg leading-tight tracking-display text-ink lg:text-xl"
               >
                 {item.title}
               </p>
@@ -294,30 +300,30 @@ function Care() {
             src={withBase("/images/infancia.jpg")}
             webp={withBase("/images/infancia-800.webp")}
             alt="Recepção do Espaço Incluir, com balcão, certificados e o logo EI."
-            caption="Ambiente pensado para acolhimento de todos, calmo, ordenado e convidativo."
+            caption="Nossa recepção: um ambiente calmo e organizado, pensado para receber bem todo mundo."
           />
           <PhotoCard
             src={withBase("/images/consultorio.jpg")}
             webp={withBase("/images/consultorio-800.webp")}
             alt="Sala de jogos do Espaço Incluir, com mesa redonda e estantes de jogos."
-            caption="Sala de jogos para o cuidado com as crianças — materiais à mão, mesa compartilhada e um tempo só delas."
+            caption="A sala de jogos, onde as crianças encontram os materiais ao alcance das mãos, uma mesa para dividir e um tempo só delas."
           />
         </div>
         <ul className="mt-4 grid gap-3 md:grid-cols-3">
           <Pillar
             icon={ShieldCheck}
             title="Ambiente seguro"
-            text="Um espaço acolhedor, discreto e preparado para o cuidado contínuo."
+            text="Um lugar acolhedor e discreto, preparado para acompanhar você pelo tempo que for preciso."
           />
           <Pillar
             icon={Accessibility}
             title="Libras e Braille"
-            text="Comunicação inclusiva para que ninguém fique de fora do atendimento."
+            text="Atendemos também em Libras e Braille, para que ninguém fique de fora."
           />
           <Pillar
             icon={Stethoscope}
             title="Convênios e particular"
-            text="Unimed, Cassi e atendimento particular."
+            text="Atendemos pela Unimed e pela Cassi, e também no particular."
           />
         </ul>
       </div>
@@ -359,53 +365,62 @@ function PhotoCard({
 
 function Team() {
   const people = activeTeam();
+  // Quem tem rótulo (ex.: direção clínica) ganha um cartão de destaque.
+  const lead = people.find((person) => person.rotulo);
+  const others = people.filter((person) => person !== lead);
   return (
-    <section id="equipe" className="scroll-mt-24 border-t border-line/60 bg-surface">
+    <section id="equipe" className="scroll-mt-24 border-t border-line/60 bg-tint">
       <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-24">
         <SectionIntro
           kicker="Equipe"
-          title="As profissionais da casa."
-          text="Três olhares, o mesmo cuidado — psicopedagogia, psicologia e fonoaudiologia, em Aimorés."
+          title="Conheça quem cuida de você."
+          text="Psicopedagogia, psicologia e fonoaudiologia: três formações diferentes e o mesmo cuidado com cada pessoa."
         />
-        <ul className="mt-8 divide-y divide-line lg:mt-12">
-          {people.map((person) => (
-            <li key={person.nome}>
-              <Person person={person} />
-            </li>
-          ))}
-        </ul>
+        {lead ? (
+          <div className="mt-8 rounded-[20px] border border-line bg-surface p-5 shadow-lift sm:p-8 lg:mt-12 lg:p-10">
+            <Person person={lead} featured />
+          </div>
+        ) : null}
+        {others.length ? (
+          <ul
+            className={cn(
+              "grid gap-x-10 divide-y divide-line md:grid-cols-2 md:divide-y-0",
+              lead ? "mt-4 lg:mt-6" : "mt-8 lg:mt-12",
+            )}
+          >
+            {others.map((person) => (
+              <li key={person.nome} className="py-6 md:py-8">
+                <Person person={person} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </section>
   );
 }
 
-function Person({ person }: { person: EquipeItem }) {
+function Person({ person, featured = false }: { person: EquipeItem; featured?: boolean }) {
   const name = displayName(person);
-  const featured = Boolean(person.rotulo);
   const webp = withBase(person.foto.replace(/\.jpg$/, "-300.webp"));
   return (
-    <article
-      className={cn(
-        "grid grid-cols-[auto_1fr] items-start gap-4 sm:gap-6",
-        featured ? "py-6 lg:py-10" : "py-6 lg:py-8",
-      )}
-    >
+    <article className="grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-4 sm:grid-rows-[auto_1fr] sm:gap-x-6 sm:gap-y-3 lg:gap-x-8">
       <img
         src={withBase(person.foto)}
         srcSet={`${webp} 300w`}
-        sizes={featured ? "(min-width: 1024px) 176px, 112px" : "(min-width: 1024px) 128px, 96px"}
+        sizes={featured ? "(min-width: 1024px) 208px, 128px" : "(min-width: 1024px) 128px, 96px"}
         alt={name}
         width={300}
         height={400}
         loading="lazy"
         decoding="async"
         className={cn(
-          "aspect-portrait shrink-0 rounded-2xl object-cover object-top shadow-card",
-          featured ? "w-28 sm:w-36 lg:w-44" : "w-24 sm:w-28 lg:w-32",
+          "aspect-portrait shrink-0 rounded-2xl object-cover object-top shadow-card sm:row-span-2",
+          featured ? "w-28 sm:w-40 lg:w-52" : "w-24 sm:w-28 lg:w-32",
         )}
       />
-      <div className="min-w-0">
-        {person.rotulo ? (
+      <div className="min-w-0 self-center sm:self-start">
+        {featured && person.rotulo ? (
           <p className="text-sm font-semibold tracking-[0.08em] text-accent uppercase">
             {person.rotulo}
           </p>
@@ -419,7 +434,16 @@ function Person({ person }: { person: EquipeItem }) {
           {name}
         </h3>
         <p className="mt-1 text-[0.9375rem] font-medium text-ink-soft">{person.funcao}</p>
-        <p className="mt-3 max-w-[65ch] text-[0.9375rem] leading-normal text-pretty text-ink-soft">
+      </div>
+      {/* No celular o texto desce para baixo da foto e usa a largura toda. */}
+      <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
+        {featured ? <span className="mb-4 rule-accent" /> : null}
+        <p
+          className={cn(
+            "max-w-[65ch] leading-normal text-pretty text-ink-soft",
+            featured ? "text-base" : "text-[0.9375rem]",
+          )}
+        >
           {person.texto}
         </p>
       </div>
@@ -434,15 +458,15 @@ function Schedule() {
         <div>
           <SectionIntro
             kicker="Agende uma conversa"
-            title="O primeiro passo é simples: fale com a gente no WhatsApp."
-            text="Conta um pouco da sua busca — avaliação, acompanhamento ou dúvida sobre convênio. Respondemos no horário de atendimento."
+            title="Dar o primeiro passo é simples: é só chamar a gente no WhatsApp."
+            text="Conte um pouco do que você procura, seja uma avaliação, um acompanhamento ou uma dúvida sobre convênio. Respondemos durante o horário de atendimento."
           />
           <ScheduleForm />
         </div>
         <div className="rounded-[20px] bg-ink px-6 py-8 text-surface shadow-lift sm:px-8">
           <dl className="grid gap-6">
             <div>
-              <dt className="flex items-center gap-4 text-sm font-semibold tracking-[0.08em] text-line uppercase">
+              <dt className="flex items-center gap-4 text-sm font-semibold tracking-[0.08em] text-on-ink-soft uppercase">
                 <span className="grid size-11 shrink-0 place-items-center rounded-md bg-surface/10 text-surface">
                   <MapPin className="size-5" strokeWidth={1.75} />
                 </span>
@@ -457,7 +481,7 @@ function Schedule() {
               </dd>
             </div>
             <div>
-              <dt className="flex items-center gap-4 text-sm font-semibold tracking-[0.08em] text-line uppercase">
+              <dt className="flex items-center gap-4 text-sm font-semibold tracking-[0.08em] text-on-ink-soft uppercase">
                 <span className="grid size-11 shrink-0 place-items-center rounded-md bg-surface/10 text-surface">
                   <Clock className="size-5" strokeWidth={1.75} />
                 </span>
@@ -497,12 +521,12 @@ function Schedule() {
 
 function Faq() {
   return (
-    <section id="duvidas" className="scroll-mt-24 border-t border-line/60 bg-surface">
+    <section id="duvidas" className="scroll-mt-24 border-t border-line/60 bg-tint">
       <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-24">
         <SectionIntro
           kicker="Dúvidas"
-          title="Perguntas frequentes."
-          text="Respostas diretas sobre atendimento, horário e como chegar."
+          title="Ficou alguma dúvida?"
+          text="Juntamos aqui as perguntas que mais recebemos sobre atendimento, horário e localização."
         />
         <div className="mt-8 max-w-[65ch] divide-y divide-line border-y border-line">
           {faqs.map((item) => (
@@ -527,9 +551,9 @@ function Visit() {
     <section id="visita" className="scroll-mt-24">
       <div className="mx-auto max-w-6xl px-5 py-14 lg:px-8 lg:py-24">
         <SectionIntro
-          kicker="Visite"
-          title="A clínica fica em Aimorés."
-          text="Avenida Doutor Renato Barbuto, 109, Residencial Nilton Freire Sampaio."
+          kicker="Venha nos visitar"
+          title="Nossa casa fica em Aimorés."
+          text={`${clinic.address.street}, ${clinic.address.neighborhood}.`}
         />
         <div className="mt-8 overflow-hidden rounded-[20px] border border-line bg-surface shadow-card">
           <iframe

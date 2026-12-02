@@ -1,5 +1,5 @@
 import { withBase } from "@/lib/utils";
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { activeSpecialties, scheduleMessage, whatsappHref } from "@/lib/clinic";
 
@@ -13,15 +13,19 @@ export function ScheduleForm() {
   const [periodo, setPeriodo] = useState("");
   const [aceite, setAceite] = useState(false);
   const [error, setError] = useState("");
+  const nomeRef = useRef<HTMLInputElement>(null);
+  const aceiteRef = useRef<HTMLInputElement>(null);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!nome.trim()) {
-      setError("Informe o nome do responsável.");
+      setError("Escreva o nome do responsável, por favor.");
+      nomeRef.current?.focus();
       return;
     }
     if (!aceite) {
-      setError("É preciso concordar com a Política de Privacidade.");
+      setError("Para continuar, marque que você concorda com a Política de Privacidade.");
+      aceiteRef.current?.focus();
       return;
     }
     setError("");
@@ -35,16 +39,19 @@ export function ScheduleForm() {
     <form onSubmit={onSubmit} className="mt-8 grid gap-4" noValidate>
       <Field label="Nome do responsável" id="agendar-nome" required>
         <input
+          ref={nomeRef}
           id="agendar-nome"
           name="nome"
           autoComplete="name"
           required
+          aria-invalid={error !== "" && !nome.trim()}
+          aria-describedby={error ? "agendar-erro" : undefined}
           value={nome}
           onChange={(event) => setNome(event.target.value)}
           className="field"
         />
       </Field>
-      <Field label="Idade de quem será atendido" id="agendar-idade">
+      <Field label="Idade de quem vai ser atendido" id="agendar-idade">
         <input
           id="agendar-idade"
           name="idade"
@@ -71,7 +78,7 @@ export function ScheduleForm() {
           <option value="Ainda não sei">Ainda não sei</option>
         </select>
       </Field>
-      <Field label="Atendimento" id="agendar-atendimento">
+      <Field label="Convênio ou particular" id="agendar-atendimento">
         <select
           id="agendar-atendimento"
           name="convenio"
@@ -87,7 +94,7 @@ export function ScheduleForm() {
           ))}
         </select>
       </Field>
-      <Field label="Melhor dia/período" id="agendar-periodo">
+      <Field label="Melhor dia ou período" id="agendar-periodo">
         <input
           id="agendar-periodo"
           name="periodo"
@@ -97,13 +104,15 @@ export function ScheduleForm() {
         />
       </Field>
       <p className="text-[0.9375rem] leading-normal text-ink-soft">
-        Os dados preenchidos são usados apenas para montar sua mensagem no
-        WhatsApp e não ficam armazenados neste site. Não informe diagnósticos
-        ou dados de saúde.
+        Essas informações servem só para montar a sua mensagem no WhatsApp. Nada
+        fica guardado neste site. Por favor, não coloque aqui diagnósticos nem
+        outros dados de saúde.
       </p>
       <label className="flex min-h-11 items-start gap-3 text-[0.9375rem] leading-normal text-ink">
         <input
+          ref={aceiteRef}
           type="checkbox"
+          aria-invalid={error !== "" && !aceite}
           checked={aceite}
           onChange={(event) => setAceite(event.target.checked)}
           className="mt-1 size-5 shrink-0 accent-accent"
@@ -116,7 +125,7 @@ export function ScheduleForm() {
         </span>
       </label>
       {error ? (
-        <p role="alert" className="text-sm font-medium text-accent">
+        <p id="agendar-erro" role="alert" className="text-sm font-medium text-danger">
           {error}
         </p>
       ) : null}
